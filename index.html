@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServerPayback Calc — Окупаемость сервера | Инженерный проект</title>
+<meta name="description" content="Бесплатный калькулятор окупаемости собственного сервера и сравнения с облаком.">
+<!-- Open Graph — чтобы шаринг в Telegram/VK выглядел красиво -->
+<meta property="og:title" content="⚡ ServerPayback Calc — когда свой сервер окупается">
+<meta property="og:description" content="Бесплатный инженерный калькулятор: TCO сервера vs облако.">
+<meta property="og:type" content="website">
+<!-- TODO: подключи Яндекс.Метрику сюда -->
+<style>
+  body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;color:#1a1a2e;background:#f7f7fb;line-height:1.5}
+  h1{font-size:1.6rem;margin-bottom:.3rem}
+  .subtitle{color:#555;margin-bottom:20px}
+  .presets{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+  .presets a{padding:6px 12px;background:#eef2ff;border-radius:20px;text-decoration:none;color:#5b4bd4;font-size:.85rem;font-weight:600}
+  label{display:block;margin-top:12px;font-weight:600;font-size:.9rem}
+  input{width:100%;padding:10px;margin-top:4px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+  button.calc-btn{margin-top:18px;width:100%;padding:14px;background:#5b4bd4;color:#fff;border:0;border-radius:10px;font-size:1.1rem;font-weight:600;cursor:pointer}
+  button.calc-btn:hover{background:#4a3abf}
+  #result{margin-top:22px;background:#fff;border-radius:12px;padding:20px;display:none;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+  .big{font-size:1.5rem;font-weight:700;color:#5b4bd4}
+  .goal-box,.lead-box{margin-top:30px;background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+  .progress-container{width:100%;background:#e0e0e0;border-radius:10px;height:20px;margin:10px 0;overflow:hidden}
+  .progress-bar{height:100%;background:linear-gradient(90deg,#5b4bd4,#8b5cf6);width:0%;transition:width 1s ease-in-out}
+  .donate-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .btn{flex:1;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem}
+  .btn-boosty{background:#f97316;color:#fff}
+  .btn-consult{background:#10b981;color:#fff}
+  .btn-tg{background:#229ED9;color:#fff;display:block;margin-top:10px}
+  .share-btn{margin-top:12px;background:#eef2ff;color:#5b4bd4;border:1px solid #5b4bd4;width:100%;padding:10px;border-radius:8px;cursor:pointer;font-weight:600}
+  .legal{font-size:.75rem;color:#888;margin-top:24px;text-align:center}
+</style>
+</head>
+<body>
+
+<h1>⚡ ServerPayback Calc</h1>
+<p class="subtitle">Узнай, за сколько месяцев окупится собственный сервер по сравнению с облаком.</p>
+
+<!-- SEO-апгрейд #4 Джин ЛИ: пресеты = отдельные входные страницы под низкочастотные запросы -->
+<div class="presets">
+  <a href="?preset=vps">💻 VPS-замена</a>
+  <a href="?preset=gpu">🎮 GPU-ферма</a>
+  <a href="?preset=nas">📦 NAS-хранилище</a>
+</div>
+
+<label>Железо (CPU+RAM+SSD+БП), ₽ <input id="hw" type="number" value="180000"></label>
+<label>Потребление, Вт <input id="w" type="number" value="150"></label>
+<label>Тариф за кВт·ч, ₽ <input id="kwh" type="number" value="6.5" step="0.1"></label>
+<label>Аналогичное облако/VPS, ₽/мес <input id="cloud" type="number" value="8000"></label>
+
+<button class="calc-btn" onclick="calc()">Рассчитать окупаемость</button>
+
+<div id="result">
+  <p>Электричество: <span class="big" id="eM"></span> ₽/мес</p>
+  <p>Экономия vs облако: <span class="big" id="save"></span> ₽/мес</p>
+  <p>Окупаемость железа: <span class="big" id="pay"></span></p>
+  <p id="verdict" style="font-weight:500;margin-top:10px"></p>
+  <button class="share-btn" onclick="shareResult()">📤 Поделиться результатом</button>
+</div>
+
+<div class="goal-box">
+  <h3>🧪 Собираю суперкомпьютер для лаборатории новых источников энергии</h3>
+  <div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:600">
+    <span>12 500 ₽</span><span>Цель: 150 000 ₽</span>
+  </div>
+  <div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>
+  <p style="font-size:.8rem;color:#888;margin:0">обновлено 09.12.2026 · имя каждого донатера — в файле SPONSORS.md на GitHub</p>
+  <div class="donate-btns">
+    <a href="#" id="boosty-link" class="btn btn-boosty" target="_blank">☕ Поддержать (Boosty)</a>
+    <a href="#" id="consult-link" class="btn btn-consult" target="_blank">💼 Аудит сервера для бизнеса (от 15 000 ₽)</a>
+  </div>
+</div>
+
+<div class="lead-box">
+  <h3>📡 Build in Public</h3>
+  <p style="font-size:.9rem">Каждую неделю публикую: железо, расчёты, фейлы и победы сборки. Бесплатно.</p>
+  <a href="#" id="tg-link" class="btn btn-tg" target="_blank">Подписаться в Telegram</a>
+</div>
+
+<p class="legal">
+  Перечисления — добровольная оплата создания и поддержки открытого ПО (ст. 781 ГК РФ).
+  Не публичная оферта, не инвестиционный договор. Инструмент бесплатен навсегда.
+  Аудит сервера — самостоятельная услуга по отдельной оферте.
+</p>
+
+<script>
+// ===== НАСТРОЙКИ: замени на свои =====
+const BOOSTY   = "https://boosty.to/golden.investor";
+const TG       = "https://t.me/zimatoken_lab";
+const CONSULT  = "https://t.me/maxim_energy_lab"
+
+// Апгрейд #6: UTM-сквозная аналитика — видим, какой канал принёс донат
+const utm = new URLSearchParams(location.search).get('utm_source') || 'direct';
+document.getElementById('boosty-link').href  = BOOSTY + "?utm_source=" + utm;
+document.getElementById('consult-link').href = CONSULT;
+document.getElementById('tg-link').href      = TG;
+
+// Апгрейд #4: пресеты = бесплатный SEO-масштаб без лишних страниц
+const PRESETS = {
+  vps:{hw:180000,w:150,cloud:8000,title:"Окупаемость сервера вместо VPS"},
+  gpu:{hw:900000,w:1200,cloud:65000,title:"Окупаемость GPU-фермы"},
+  nas:{hw:120000,w:60,cloud:3500,title:"Окупаемость NAS-хранилища"}
+};
+const p = PRESETS[new URLSearchParams(location.search).get('preset')];
+if(p){ hw.value=p.hw; w.value=p.w; cloud.value=p.cloud; document.title=p.title+" | ServerPayback Calc"; }
+
+window.onload = ()=>{ document.getElementById('progress-bar').style.width = Math.min(12500/150000*100,100)+'%'; };
+
+function calc(){
+  const eM = w.value*24*30/1000*kwh.value, save = cloud.value - eM;
+  const payM = save>0 ? hw.value/save : Infinity;
+  eM_ = document.getElementById('eM'); eM_.textContent = eM.toFixed(0);
+  document.getElementById('save').textContent = save.toFixed(0);
+  document.getElementById('pay').textContent = isFinite(payM) ? payM.toFixed(1)+' мес.' : 'не окупится';
+  document.getElementById('verdict').textContent = isFinite(payM) && payM<24
+    ? '✅ Свой сервер окупается быстрее 2 лет — выгодно.' : '☁️ Пока выгоднее облако.';
+  document.getElementById('result').style.display='block';
+}
+
+function shareResult(){
+  const text = `Мой сервер окупится за ${document.getElementById('pay').textContent}! Экономия ${document.getElementById('save').textContent} ₽/мес. Посчитано в ServerPayback Calc от инженера Максима ⚡`;
+  if(navigator.share){ navigator.share({title:'ServerPayback Calc', text, url:location.href}); }
+  else{ navigator.clipboard.writeText(text+' '+location.href); alert('Скопировано! Вставь в чат или соцсеть.'); }
+}
+</script>
+</body>
+</html>
