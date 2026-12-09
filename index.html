@@ -3,128 +3,197 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ServerPayback Calc — Окупаемость сервера | Инженерный проект</title>
-<meta name="description" content="Бесплатный калькулятор окупаемости собственного сервера и сравнения с облаком.">
-<!-- Open Graph — чтобы шаринг в Telegram/VK выглядел красиво -->
-<meta property="og:title" content="⚡ ServerPayback Calc — когда свой сервер окупается">
-<meta property="og:description" content="Бесплатный инженерный калькулятор: TCO сервера vs облако.">
-<meta property="og:type" content="website">
-<!-- TODO: подключи Яндекс.Метрику сюда -->
+<meta name="theme-color" content="#090d18">
+<title>ServerPayback Lab 2.0 — инженерная лаборатория</title>
+<meta name="description" content="Инженерный калькулятор окупаемости собственного сервера против облака. TCO, энергия, GPU, NAS, RAID и сравнение на 5 лет.">
+<meta property="og:title" content="ServerPayback Lab 2.0">
+<meta property="og:description" content="Посчитай реальную стоимость собственного сервера и сравни с облаком.">
 <style>
-  body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;color:#1a1a2e;background:#f7f7fb;line-height:1.5}
-  h1{font-size:1.6rem;margin-bottom:.3rem}
-  .subtitle{color:#555;margin-bottom:20px}
-  .presets{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
-  .presets a{padding:6px 12px;background:#eef2ff;border-radius:20px;text-decoration:none;color:#5b4bd4;font-size:.85rem;font-weight:600}
-  label{display:block;margin-top:12px;font-weight:600;font-size:.9rem}
-  input{width:100%;padding:10px;margin-top:4px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-  button.calc-btn{margin-top:18px;width:100%;padding:14px;background:#5b4bd4;color:#fff;border:0;border-radius:10px;font-size:1.1rem;font-weight:600;cursor:pointer}
-  button.calc-btn:hover{background:#4a3abf}
-  #result{margin-top:22px;background:#fff;border-radius:12px;padding:20px;display:none;box-shadow:0 4px 12px rgba(0,0,0,.05)}
-  .big{font-size:1.5rem;font-weight:700;color:#5b4bd4}
-  .goal-box,.lead-box{margin-top:30px;background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
-  .progress-container{width:100%;background:#e0e0e0;border-radius:10px;height:20px;margin:10px 0;overflow:hidden}
-  .progress-bar{height:100%;background:linear-gradient(90deg,#5b4bd4,#8b5cf6);width:0%;transition:width 1s ease-in-out}
-  .donate-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-  .btn{flex:1;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem}
-  .btn-boosty{background:#f97316;color:#fff}
-  .btn-consult{background:#10b981;color:#fff}
-  .btn-tg{background:#229ED9;color:#fff;display:block;margin-top:10px}
-  .share-btn{margin-top:12px;background:#eef2ff;color:#5b4bd4;border:1px solid #5b4bd4;width:100%;padding:10px;border-radius:8px;cursor:pointer;font-weight:600}
-  .legal{font-size:.75rem;color:#888;margin-top:24px;text-align:center}
+:root{color-scheme:dark;--bg:#080c16;--panel:#101827;--panel2:#131f31;--line:#26364c;--text:#edf3ff;--muted:#93a3b9;--gold:#e8bd67;--cyan:#5ad7e8;--green:#54d6a0;--red:#ff7885;--purple:#a68aff;--radius:18px;--shadow:0 18px 55px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 18% -10%,#20314e 0,transparent 38%),radial-gradient(ellipse at 95% 10%,#292047 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input,select{font:inherit}button,a,input,select{ -webkit-tap-highlight-color:transparent}a{color:inherit}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 0 18px;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f3d38b,#a66c2e);color:#111827;font-size:23px;box-shadow:0 8px 28px #d99d3e35}.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:1.6px;text-transform:uppercase}.top-actions{display:flex;gap:9px;align-items:center}.chip{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:44px 0 30px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-2px;margin:13px 0 16px}.hero h1 span{color:var(--gold)}.hero p{max-width:580px;color:var(--muted);font-size:16px;margin:0}.hero-note{display:flex;gap:9px;align-items:center;margin-top:22px;color:#bdc9d9;font-size:12px}.pulse{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 14px var(--green)}
+/* CSS 3D server */
+.stage{height:300px;position:relative;display:grid;place-items:center;perspective:900px;overflow:hidden;border:1px solid #ffffff12;border-radius:24px;background:radial-gradient(ellipse at 50% 75%,#24405a77,transparent 54%),linear-gradient(145deg,#121e30aa,#0b1220aa);box-shadow:inset 0 0 60px #0005}.stage:after{content:"";position:absolute;bottom:34px;width:68%;height:26px;background:#02050b;filter:blur(14px);border-radius:50%}.server3d{position:relative;width:190px;height:220px;transform-style:preserve-3d;transform:rotateX(-10deg) rotateY(-27deg);animation:float 5s ease-in-out infinite;z-index:2}.server3d.paused{animation-play-state:paused}.server3d.side-view{animation-name:floatSide}.server-front{position:absolute;inset:0;background:linear-gradient(110deg,#28384b,#111c2b 45%,#1d2b3d);border:1px solid #71859b66;border-radius:12px;transform:translateZ(24px);box-shadow:inset 0 0 22px #0008,0 0 35px #51cde51a}.server-side{position:absolute;top:0;right:-48px;width:48px;height:220px;background:linear-gradient(90deg,#101a28,#26384b);transform:rotateY(90deg) translateZ(24px);transform-origin:left;border:1px solid #71859b55;border-radius:0 9px 9px 0}.server-top{position:absolute;top:-48px;left:0;width:190px;height:48px;background:linear-gradient(145deg,#34475b,#172436);transform:rotateX(90deg) translateZ(24px);transform-origin:bottom;border:1px solid #71859b55;border-radius:9px 9px 0 0}.rack-label{position:absolute;top:13px;left:16px;color:#b9c8d9;font-size:9px;letter-spacing:2px}.rack-light{position:absolute;top:16px;right:16px;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}.drive{position:absolute;left:15px;right:15px;height:28px;border-radius:5px;background:linear-gradient(180deg,#34485d,#182638);border:1px solid #71859b55;box-shadow:inset 0 2px 4px #0008}.drive:after{content:"";position:absolute;right:9px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}.drive:nth-of-type(4){top:42px}.drive:nth-of-type(5){top:77px}.drive:nth-of-type(6){top:112px}.fan{position:absolute;bottom:14px;left:15px;width:55px;height:55px;border:2px solid #7892a9;border-radius:50%;background:radial-gradient(circle,#9cb1c7 0 5%,#1a2b3d 7% 20%,transparent 22%);box-shadow:0 0 15px #5ad7e822}.fan:before,.fan:after{content:"";position:absolute;inset:7px;border:3px dotted #7f9bb3;border-radius:50%;animation:spin 3s linear infinite}.fan:after{inset:17px;border-style:solid;border-color:#5ad7e8aa}.rack-lines{position:absolute;bottom:22px;right:16px;width:80px;height:38px;background:repeating-linear-gradient(0deg,#8194a8 0 2px,transparent 2px 7px);opacity:.55}.stage-caption{position:absolute;bottom:13px;left:18px;color:#91a6bd;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;z-index:3}.stage-controls{position:absolute;top:13px;right:13px;display:flex;gap:6px;z-index:4}.icon-btn{border:1px solid #ffffff22;background:#0b1422bb;color:#cbd8e7;border-radius:9px;padding:7px 9px;cursor:pointer;font-size:11px}.icon-btn:hover{border-color:var(--cyan);color:white}@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{0%,100%{transform:translateY(0) rotateX(-10deg) rotateY(-27deg)}50%{transform:translateY(-9px) rotateX(-7deg) rotateY(-18deg)}}@keyframes floatSide{0%,100%{transform:translateY(0) rotateX(-4deg) rotateY(-48deg)}50%{transform:translateY(-9px) rotateX(-2deg) rotateY(-39deg)}}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:25px 0 14px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.4px}.section-head p{color:var(--muted);font-size:12px;margin:4px 0 0}.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 20px}.preset{position:relative;text-align:left;border:1px solid var(--line);border-radius:15px;padding:16px;background:linear-gradient(145deg,#152237,#101827);color:var(--text);cursor:pointer;transition:.2s;min-height:100px}.preset:hover,.preset.active{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 25px #d6a64b12}.preset.active:after{content:"ВЫБРАНО";position:absolute;right:12px;top:12px;color:var(--gold);font-size:9px;letter-spacing:1px}.preset .emoji{font-size:22px}.preset strong{display:block;margin-top:7px;font-size:14px}.preset small{color:var(--muted);font-size:11px}.workspace{display:grid;grid-template-columns:1.03fr .97fr;gap:18px;align-items:start}.panel{background:linear-gradient(155deg,#131f30,#0e1725);border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow)}.panel h3{font-size:15px;margin:0 0 16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field.full{grid-column:1/-1}.field label{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:650;color:#c7d3e2;margin-bottom:6px}.field label em{font-style:normal;color:var(--muted);font-weight:400}.field input,.field select{width:100%;border:1px solid #30435b;background:#0a1220;color:var(--text);border-radius:10px;padding:11px 12px;outline:none;min-width:0}.field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #5ad7e81a}.field .hint{color:#8091a8;font-size:10px;margin-top:5px}.mode-switch{display:flex;padding:4px;background:#09111d;border:1px solid #26364c;border-radius:11px;margin-bottom:17px}.mode-switch button{flex:1;border:0;background:transparent;color:var(--muted);padding:9px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}.mode-switch button.active{background:#28364e;color:#fff;box-shadow:0 2px 8px #0004}.subpanel{border:1px dashed #3b4e68;border-radius:12px;padding:13px;margin-top:14px;background:#0b1421}.subpanel h4{margin:0 0 10px;color:var(--gold);font-size:12px}.subpanel .fields{gap:10px}.hidden{display:none!important}.calc-btn{width:100%;margin-top:17px;border:0;border-radius:11px;padding:14px;background:linear-gradient(100deg,#e9bd6a,#bd873d);color:#17130b;font-weight:850;cursor:pointer;box-shadow:0 8px 24px #dca84b25;transition:.2s}.calc-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.microcopy{color:var(--muted);font-size:10px;margin:10px 0 0;text-align:center}.result-panel{position:sticky;top:16px}.result-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.result-top h3{margin:0}.status{font-size:10px;padding:5px 9px;border-radius:99px;background:#173d34;color:var(--green);font-weight:800}.status.bad{background:#48242c;color:var(--red)}.payback{margin:18px 0 14px;padding:18px;border-radius:15px;background:radial-gradient(ellipse at 0 0,#57421e77,transparent 65%),#111d2c;border:1px solid #594b31}.payback small{color:var(--muted);font-size:11px}.payback strong{display:block;font-size:clamp(30px,4vw,43px);letter-spacing:-1.5px;color:var(--gold);line-height:1.2;margin:5px 0}.payback span{font-size:11px;color:#b6c4d6}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{padding:12px;border:1px solid #26374c;background:#0c1624;border-radius:12px}.metric small{display:block;color:var(--muted);font-size:10px}.metric strong{display:block;font-size:18px;margin-top:4px;letter-spacing:-.4px}.metric strong.good{color:var(--green)}.metric strong.bad{color:var(--red)}.verdict{margin-top:12px;padding:12px;border-left:3px solid var(--cyan);background:#122334;border-radius:0 10px 10px 0;color:#d3e2f0;font-size:12px}.verdict.warn{border-color:var(--red);background:#2b1a25}.result-note{font-size:10px;color:var(--muted);margin:12px 0 0}.table-wrap{overflow-x:auto;margin-top:22px}.table-wrap h3{margin-bottom:9px}.table{width:100%;border-collapse:collapse;min-width:460px;font-size:11px}.table th,.table td{padding:10px 8px;text-align:right;border-bottom:1px solid #ffffff12;white-space:nowrap}.table th:first-child,.table td:first-child{text-align:left}.table th{color:var(--muted);font-weight:650}.positive{color:var(--green)}.negative{color:var(--red)}.chart-panel{margin-top:18px}.chart-panel h3{margin:0 0 12px}.chart{height:170px;width:100%;display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:6px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.details{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}.info-card{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:#101a29}.info-card h3{font-size:15px;margin:0 0 10px}.info-card p{font-size:12px;color:var(--muted);margin:0}.raid-result{margin-top:10px;color:var(--cyan);font-size:12px}.goal,.community{margin:18px 0;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(120deg,#172438,#101827)}.goal-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.goal h3,.community h3{font-size:15px;margin:0 0 6px}.goal p,.community p{font-size:12px;color:var(--muted);margin:0}.goal-numbers{display:flex;justify-content:space-between;margin-top:15px;font-size:11px;font-weight:700}.progress{height:9px;border-radius:99px;background:#27364a;overflow:hidden;margin:8px 0 12px}.progress span{display:block;height:100%;width:8.33%;background:linear-gradient(90deg,var(--gold),#fff0a8);border-radius:99px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.action{display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:800;flex:1;min-width:180px}.boosty{background:#f47b32;color:#fff}.consult{background:#12a77d;color:#061a16}.telegram{background:#229ed9;color:#fff}.share-row{display:flex;gap:8px;margin-top:12px}.secondary-btn{flex:1;border:1px solid #34465e;background:#142236;color:#d7e3f2;border-radius:9px;padding:10px;cursor:pointer;font-size:11px;font-weight:700}.footer{padding:24px 0 35px;text-align:center;color:#75869b;font-size:10px;border-top:1px solid #ffffff12;margin-top:24px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e8bd67;color:#111827;padding:10px 16px;border-radius:10px;font-size:12px;font-weight:800;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:20px;padding-top:32px}.stage{height:260px}.workspace{grid-template-columns:1fr}.result-panel{position:static}.details{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1180px)}.topbar{padding:16px 0}.chip{display:none}.hero h1{font-size:39px}.presets{gap:7px}.preset{padding:12px;min-height:92px}.preset strong{font-size:12px}.preset small{font-size:10px}.panel{padding:15px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.details{grid-template-columns:1fr}.goal-head{align-items:flex-start}.actions{flex-direction:column}.action{width:100%}.stage{height:240px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<h1>⚡ ServerPayback Calc</h1>
-<p class="subtitle">Узнай, за сколько месяцев окупится собственный сервер по сравнению с облаком.</p>
-
-<!-- SEO-апгрейд #4 Джин ЛИ: пресеты = отдельные входные страницы под низкочастотные запросы -->
-<div class="presets">
-  <a href="?preset=vps">💻 VPS-замена</a>
-  <a href="?preset=gpu">🎮 GPU-ферма</a>
-  <a href="?preset=nas">📦 NAS-хранилище</a>
-</div>
-
-<label>Железо (CPU+RAM+SSD+БП), ₽ <input id="hw" type="number" value="180000"></label>
-<label>Потребление, Вт <input id="w" type="number" value="150"></label>
-<label>Тариф за кВт·ч, ₽ <input id="kwh" type="number" value="6.5" step="0.1"></label>
-<label>Аналогичное облако/VPS, ₽/мес <input id="cloud" type="number" value="8000"></label>
-
-<button class="calc-btn" onclick="calc()">Рассчитать окупаемость</button>
-
-<div id="result">
-  <p>Электричество: <span class="big" id="eM"></span> ₽/мес</p>
-  <p>Экономия vs облако: <span class="big" id="save"></span> ₽/мес</p>
-  <p>Окупаемость железа: <span class="big" id="pay"></span></p>
-  <p id="verdict" style="font-weight:500;margin-top:10px"></p>
-  <button class="share-btn" onclick="shareResult()">📤 Поделиться результатом</button>
-</div>
-
-<div class="goal-box">
-  <h3>🧪 Собираю суперкомпьютер для лаборатории новых источников энергии</h3>
-  <div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:600">
-    <span>12 500 ₽</span><span>Цель: 150 000 ₽</span>
+<div class="wrap">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">⚡</div><div>ServerPayback Lab<small>Independent compute economics</small></div></div>
+  <div class="top-actions"><span class="chip">V 2.0 · LOCAL CALCULATOR</span><span class="chip">NO REGISTRATION</span></div>
+</header>
+<main>
+<section class="hero">
+  <div><div class="eyebrow">Инженерная лаборатория · 2026</div><h1>Свой сервер.<br><span>Честная экономика.</span></h1><p>Узнай, когда собственное железо действительно выгоднее облака. Считай электричество, обслуживание, срок окупаемости и полную стоимость владения.</p><div class="hero-note"><span class="pulse"></span> Расчёты выполняются локально. Нет счётчиков и фоновой передачи данных; при отправке ссылки её параметры увидит получатель.</div></div>
+  <div class="stage" aria-label="Анимированная трёхмерная иллюстрация серверного корпуса">
+    <div class="stage-controls"><button class="icon-btn" id="rotateBtn" type="button">Ⅱ Пауза</button><button class="icon-btn" id="viewBtn" type="button">↻ Ракурс</button></div>
+    <div class="server3d" id="server3d"><div class="server-front"><div class="rack-label">SP / COMPUTE NODE</div><div class="rack-light"></div><div class="drive"></div><div class="drive"></div><div class="drive"></div><div class="fan"></div><div class="rack-lines"></div></div><div class="server-side"></div><div class="server-top"></div></div>
+    <div class="stage-caption">3D SYSTEM VISUALIZATION · CONCEPT</div>
   </div>
-  <div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>
-  <p style="font-size:.8rem;color:#888;margin:0">обновлено 09.12.2026 · имя каждого донатера — в файле SPONSORS.md на GitHub</p>
-  <div class="donate-btns">
-    <a href="#" id="boosty-link" class="btn btn-boosty" target="_blank">☕ Поддержать (Boosty)</a>
-    <a href="#" id="consult-link" class="btn btn-consult" target="_blank">💼 Аудит сервера для бизнеса (от 15 000 ₽)</a>
+</section>
+<div class="section-head"><div><h2>Выбери сценарий</h2><p>Стартовые значения можно изменить под свою конфигурацию.</p></div></div>
+<section class="presets" aria-label="Сценарии расчёта">
+  <button class="preset active" data-preset="vps" type="button"><span class="emoji">▣</span><strong>Замена VPS</strong><small>Домашний или офисный сервер</small></button>
+  <button class="preset" data-preset="gpu" type="button"><span class="emoji">◈</span><strong>GPU-станция</strong><small>Вычисления и AI-нагрузки</small></button>
+  <button class="preset" data-preset="nas" type="button"><span class="emoji">▤</span><strong>NAS-хранилище</strong><small>Диски, RAID и резервирование</small></button>
+</section>
+<div class="workspace">
+<section class="panel">
+  <h3>01 / Параметры инфраструктуры</h3>
+  <div class="mode-switch" role="group" aria-label="Режим расчёта"><button id="simpleMode" class="active" type="button">Быстрый расчёт</button><button id="tcoMode" type="button">Полный TCO</button></div>
+  <div class="fields">
+    <div class="field"><label for="hw">Стоимость оборудования <em>₽</em></label><input id="hw" type="number" min="1" step="1000" value="120000"><div class="hint">Сервер, память, накопители, корпус и БП.</div></div>
+    <div class="field"><label for="cloud">Аналог в облаке <em>₽ / мес.</em></label><input id="cloud" type="number" min="1" step="100" value="3500"><div class="hint">Сопоставимая услуга с нужной производительностью.</div></div>
+    <div class="field"><label for="watts">Средняя мощность под нагрузкой <em>Вт</em></label><input id="watts" type="number" min="1" step="1" value="60"><div class="hint">Среднее фактическое потребление во время работы, не пиковое.</div></div>
+    <div class="field"><label for="hours">Работа <em>часов / сутки</em></label><input id="hours" type="number" min="0.1" max="24" step="0.5" value="24"><div class="hint">Учитывает неполную загрузку по времени.</div></div>
+    <div class="field"><label for="kwh">Тариф электричества <em>₽ / кВт·ч</em></label><input id="kwh" type="number" min="0" step="0.1" value="6.5"></div>
+    <div class="field"><label for="life">Горизонт владения <em>лет</em></label><select id="life"><option value="1">1 год</option><option value="2">2 года</option><option value="3" selected>3 года</option><option value="5">5 лет</option></select></div>
   </div>
+  <div id="gpuFields" class="subpanel hidden"><h4>◈ GPU / ПРОФИЛЬ НАГРУЗКИ</h4><p class="hint">Укажи среднее фактическое потребление GPU-станции в поле «Средняя мощность», часы работы в сутки и сопоставимую цену облачной GPU-машины в основном поле выше.</p></div>
+  <div id="nasFields" class="subpanel hidden"><h4>▤ NAS / ПОЛЕЗНАЯ ЁМКОСТЬ</h4><div class="fields"><div class="field"><label for="diskCount">Количество дисков</label><input id="diskCount" type="number" min="2" max="24" step="1" value="4"></div><div class="field"><label for="diskSize">Объём одного диска <em>ТБ</em></label><input id="diskSize" type="number" min="1" step="1" value="8"></div><div class="field full"><label for="raid">Уровень RAID</label><select id="raid"><option value="0">RAID 0 — без отказоустойчивости</option><option value="1" selected>RAID 1 — зеркало (ровно 2 диска)</option><option value="5">RAID 5 — отказ одного диска</option><option value="6">RAID 6 — отказ двух дисков</option><option value="10">RAID 10 — зеркала + stripe (4+ диска)</option></select></div></div><div class="raid-result" id="raidResult">Полезная ёмкость: —</div></div>
+  <div id="tcoFields" class="subpanel hidden"><h4>＋ ДОПОЛНИТЕЛЬНЫЕ РАСХОДЫ В ГОД</h4><div class="fields"><div class="field"><label for="ups">UPS / амортизация <em>₽</em></label><input id="ups" type="number" min="0" value="6000"></div><div class="field"><label for="cooling">Охлаждение <em>₽</em></label><input id="cooling" type="number" min="0" value="3000"></div><div class="field"><label for="maint">Обслуживание и софт <em>₽</em></label><input id="maint" type="number" min="0" value="5000"></div><div class="field"><label for="repair">Ремонт / резерв дисков <em>₽</em></label><input id="repair" type="number" min="0" value="4000"></div><div class="field full"><label for="backup">Внешний backup / хранение <em>₽ / мес.</em></label><input id="backup" type="number" min="0" value="0"></div></div><div class="hint">Учитывай только дополнительные затраты, не включённые в стоимость оборудования или тариф электричества.</div></div>
+  <button class="calc-btn" id="calculate" type="button">Рассчитать экономику →</button><p class="microcopy">Модель ориентировочная. Результат зависит от сопоставимости облачного тарифа и реальной нагрузки.</p>
+</section>
+<section class="panel result-panel" aria-live="polite">
+  <div class="result-top"><h3>02 / Результат модели</h3><span class="status" id="status">ОЖИДАЕТ РАСЧЁТА</span></div>
+  <div class="payback"><small>Срок простой окупаемости</small><strong id="payback">—</strong><span id="paybackCaption">Время, за которое экономия покроет покупку оборудования.</span></div>
+  <div class="metrics"><div class="metric"><small>Электричество / месяц</small><strong id="electricity">—</strong></div><div class="metric"><small>Экономия / месяц</small><strong id="monthlySave">—</strong></div><div class="metric"><small>Стоимость владения / мес.</small><strong id="monthlyOwn">—</strong></div><div class="metric"><small>Итог за выбранный срок</small><strong id="netGain">—</strong></div></div>
+  <div class="verdict" id="verdict">Измени параметры и нажми «Рассчитать экономику».</div>
+  <div class="table-wrap"><h3>Сравнение совокупных затрат</h3><table class="table" id="comparison"><thead><tr><th>Период</th><th>Свой сервер</th><th>Облако</th><th>Преимущество*</th></tr></thead><tbody></tbody></table></div>
+  <div class="chart-panel"><h3>Динамика затрат</h3><svg class="chart" id="costChart" viewBox="0 0 520 170" role="img" aria-label="График сравнения расходов собственного сервера и облака"></svg><div class="legend"><span><i style="background:#e8bd67"></i>Свой сервер</span><span><i style="background:#5ad7e8"></i>Облако</span></div></div>
+  <div class="share-row"><button class="secondary-btn" id="share" type="button" disabled>↗ Поделиться расчётом</button><button class="secondary-btn" id="copy" type="button" disabled>▣ Копировать цифры</button></div>
+  <p class="result-note">*Преимущество = расходы на облако минус расходы на собственный сервер. Положительное значение означает экономию на своём оборудовании.</p>
+</section>
 </div>
-
-<div class="lead-box">
-  <h3>📡 Build in Public</h3>
-  <p style="font-size:.9rem">Каждую неделю публикую: железо, расчёты, фейлы и победы сборки. Бесплатно.</p>
-  <a href="#" id="tg-link" class="btn btn-tg" target="_blank">Подписаться в Telegram</a>
+<section class="details">
+  <article class="info-card"><h3>Как считается окупаемость</h3><p>Энергия = мощность × часы работы × дни × тариф. Операционные расходы добавляются к электричеству. Срок окупаемости = цена оборудования ÷ ежемесячная экономия относительно облака. Если ежемесячной экономии нет, модель показывает, что сервер не окупается.</p></article>
+  <article class="info-card"><h3>Что важно сравнить</h3><p>Облачный аналог должен обеспечивать сопоставимые CPU/GPU, RAM, диски, трафик, SLA и резервирование. В расчёте не оцениваются стоимость простоев, администрирования, налоги, финансирование покупки и остаточная стоимость оборудования.</p></article>
+</section>
+<section class="goal">
+  <div class="goal-head"><div><h3>🧪 Лаборатория новых источников энергии</h3><p>Собираем вычислительную базу для экспериментов и инженерных проектов.</p></div><span class="chip">OPEN BUILD</span></div>
+  <div class="goal-numbers"><span id="currentAmount">12 500 ₽ собрано</span><span>Цель: 150 000 ₽</span></div><div class="progress"><span id="goalProgress"></span></div><p>Прозрачность проекта: имена поддержавших публикуются в SPONSORS.md с их согласия.</p>
+  <div class="actions"><a class="action boosty" href="https://boosty.to/golden.investor" target="_blank" rel="noopener noreferrer">☕ Поддержать на Boosty</a><a class="action consult" href="https://t.me/maxim_energy_lab" target="_blank" rel="noopener noreferrer">⌁ Аудит сервера для бизнеса</a></div>
+</section>
+<section class="community"><h3>📡 Build in Public</h3><p>Железо, расчёты, эксперименты, ошибки и результаты сборки — открыто и по делу.</p><div class="actions"><a class="action telegram" href="https://t.me/zimatoken_lab" target="_blank" rel="noopener noreferrer">Открыть Telegram-лабораторию ↗</a></div></section>
+</main>
+<footer class="footer">ServerPayback Lab — независимый ориентировочный калькулятор. Не является коммерческим предложением, инвестиционной рекомендацией или гарантией экономии. Добровольная поддержка проекта не даёт доли в проекте. Аудит оборудования — отдельная услуга на согласованных условиях.<br><br>Локальные расчёты · без счётчиков и фоновой передачи данных · параметры включаются в ссылку только при её создании · © ServerPayback Lab</footer>
 </div>
-
-<p class="legal">
-  Перечисления — добровольная оплата создания и поддержки открытого ПО (ст. 781 ГК РФ).
-  Не публичная оферта, не инвестиционный договор. Инструмент бесплатен навсегда.
-  Аудит сервера — самостоятельная услуга по отдельной оферте.
-</p>
-
+<div class="toast" id="toast" role="status"></div>
 <script>
-// ===== НАСТРОЙКИ: замени на свои =====
-const BOOSTY   = "https://boosty.to/golden.investor";
-const TG       = "https://t.me/zimatoken_lab";
-const CONSULT  = "https://t.me/maxim_energy_lab"
-
-// Апгрейд #6: UTM-сквозная аналитика — видим, какой канал принёс донат
-const utm = new URLSearchParams(location.search).get('utm_source') || 'direct';
-document.getElementById('boosty-link').href  = BOOSTY + "?utm_source=" + utm;
-document.getElementById('consult-link').href = CONSULT;
-document.getElementById('tg-link').href      = TG;
-
-// Апгрейд #4: пресеты = бесплатный SEO-масштаб без лишних страниц
-const PRESETS = {
-  vps:{hw:180000,w:150,cloud:8000,title:"Окупаемость сервера вместо VPS"},
-  gpu:{hw:900000,w:1200,cloud:65000,title:"Окупаемость GPU-фермы"},
-  nas:{hw:120000,w:60,cloud:3500,title:"Окупаемость NAS-хранилища"}
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Math.round(n))+' ₽';
+const number=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(n);
+const presets={
+ vps:{hw:120000,watts:60,hours:24,kwh:6.5,cloud:3500,gpu:false,nas:false},
+ gpu:{hw:900000,watts:1200,hours:16,kwh:6.5,cloud:65000,gpu:true,nas:false},
+ nas:{hw:150000,watts:45,hours:24,kwh:6.5,cloud:4000,gpu:false,nas:true}
 };
-const p = PRESETS[new URLSearchParams(location.search).get('preset')];
-if(p){ hw.value=p.hw; w.value=p.w; cloud.value=p.cloud; document.title=p.title+" | ServerPayback Calc"; }
-
-window.onload = ()=>{ document.getElementById('progress-bar').style.width = Math.min(12500/150000*100,100)+'%'; };
-
-function calc(){
-  const eM = w.value*24*30/1000*kwh.value, save = cloud.value - eM;
-  const payM = save>0 ? hw.value/save : Infinity;
-  eM_ = document.getElementById('eM'); eM_.textContent = eM.toFixed(0);
-  document.getElementById('save').textContent = save.toFixed(0);
-  document.getElementById('pay').textContent = isFinite(payM) ? payM.toFixed(1)+' мес.' : 'не окупится';
-  document.getElementById('verdict').textContent = isFinite(payM) && payM<24
-    ? '✅ Свой сервер окупается быстрее 2 лет — выгодно.' : '☁️ Пока выгоднее облако.';
-  document.getElementById('result').style.display='block';
+let currentPreset='vps',mode='simple',lastResult=null;
+const get=id=>Number($(id).value);
+const valid=(id,min,max)=>{
+ const el=$(id),raw=el.value.trim(),v=Number(raw);
+ const ok=raw!==''&&Number.isFinite(v)&&v>=min&&(max===undefined||v<=max);
+ el.setAttribute('aria-invalid',String(!ok));return ok;
+};
+function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2300);}
+function clearResults(message){
+ lastResult=null;$('status').textContent='ПРОВЕРЬ ДАННЫЕ';$('status').classList.add('bad');
+ $('payback').textContent='—';$('paybackCaption').textContent='Исправь выделенные поля и повтори расчёт.';
+ ['electricity','monthlySave','monthlyOwn','netGain'].forEach(id=>{$(id).textContent='—';$(id).classList.remove('good','bad');});
+ $('verdict').textContent=message;$('verdict').classList.add('warn');
+ $('comparison').querySelector('tbody').replaceChildren();$('costChart').replaceChildren();
+ $('share').disabled=true;$('copy').disabled=true;
 }
-
-function shareResult(){
-  const text = `Мой сервер окупится за ${document.getElementById('pay').textContent}! Экономия ${document.getElementById('save').textContent} ₽/мес. Посчитано в ServerPayback Calc от инженера Максима ⚡`;
-  if(navigator.share){ navigator.share({title:'ServerPayback Calc', text, url:location.href}); }
-  else{ navigator.clipboard.writeText(text+' '+location.href); alert('Скопировано! Вставь в чат или соцсеть.'); }
+function setMode(next){mode=next;$('simpleMode').classList.toggle('active',mode==='simple');$('tcoMode').classList.toggle('active',mode==='tco');$('tcoFields').classList.toggle('hidden',mode!=='tco');calculate();}
+function setPreset(name){
+ if(!presets[name])return;currentPreset=name;
+ document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',b.dataset.preset===name));
+ const p=presets[name];['hw','watts','hours','kwh','cloud'].forEach(k=>$(k).value=p[k]);
+ $('gpuFields').classList.toggle('hidden',!p.gpu);$('nasFields').classList.toggle('hidden',!p.nas);calculate();
 }
+function raidCapacity(){
+ const count=get('diskCount'),size=get('diskSize'),raid=Number($('raid').value);
+ if(!Number.isInteger(count)||count<2||count>24||!Number.isFinite(size)||size<=0)return null;
+ let disks=0;
+ if(raid===0)disks=count;
+ else if(raid===1)disks=count===2?1:0;
+ else if(raid===5)disks=count>=3?count-1:0;
+ else if(raid===6)disks=count>=4?count-2:0;
+ else if(raid===10)disks=count>=4&&count%2===0?count/2:0;
+ if(disks<=0)return null;return {usable:disks*size,raw:count*size,disks};
+}
+function drawChart(ownMonthly,cloudMonthly,hw){
+ const svg=$('costChart'),years=[0,1,2,3,4,5],W=520,H=170,L=42,R=10,T=12,B=27;
+ const max=Math.max(hw+ownMonthly*60,cloudMonthly*60,1)*1.08;
+ const x=y=>L+(W-L-R)*y/5,yy=v=>H-B-(H-T-B)*v/max;let out='';
+ for(let i=0;i<=4;i++){const val=max*i/4,y=yy(val);out+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#ffffff16"/><text x="${L-7}" y="${y+3}" fill="#8091a8" font-size="9" text-anchor="end">${val>=1000000?(val/1000000).toFixed(1)+'м':Math.round(val/1000)+'к'}</text>`;}
+ for(let y=0;y<=5;y++)out+=`<text x="${x(y)}" y="${H-7}" fill="#8091a8" font-size="10" text-anchor="middle">${y}г</text>`;
+ const own=years.map(y=>`${x(y)},${yy(hw+ownMonthly*12*y)}`).join(' '),cloud=years.map(y=>`${x(y)},${yy(cloudMonthly*12*y)}`).join(' ');
+ out+=`<polyline points="${own}" fill="none" stroke="#e8bd67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${cloud}" fill="none" stroke="#5ad7e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+ years.forEach(y=>{out+=`<circle cx="${x(y)}" cy="${yy(hw+ownMonthly*12*y)}" r="3.5" fill="#e8bd67"/><circle cx="${x(y)}" cy="${yy(cloudMonthly*12*y)}" r="3.5" fill="#5ad7e8"/>`;});svg.innerHTML=out;
+}
+function calculate(){
+ const fields=[['hw',1,1e12],['watts',1,1e7],['hours',0.1,24],['kwh',0,1e5],['cloud',1,1e12],['life',1,5]];
+ let ok=true;fields.forEach(([id,min,max])=>{if(!valid(id,min,max))ok=false;});
+ if(currentPreset==='nas'){
+  if(!valid('diskCount',2,24)||!Number.isInteger(get('diskCount'))||!valid('diskSize',1,1e6))ok=false;
+  const r=raidCapacity();$('raidResult').textContent=r?`Полезная ёмкость: около ${number(r.usable)} ТБ из ${number(r.raw)} ТБ номинальных (${r.disks} диска(ов) под данные). RAID не заменяет резервную копию.`:'Недопустимая комбинация дисков для выбранного RAID.';
+  if(!r)ok=false;
+ }
+ if(mode==='tco')[['ups',0,1e12],['cooling',0,1e12],['maint',0,1e12],['repair',0,1e12],['backup',0,1e12]].forEach(([id,min,max])=>{if(!valid(id,min,max))ok=false;});
+ if(!ok){clearResults('Проверь выделенные поля: пустые значения, отрицательные числа и значения вне допустимого диапазона не принимаются.');return;}
+ const hw=get('hw'),hours=get('hours'),watts=get('watts'),cloud=get('cloud');
+ const electricity=watts*hours*30/1000*get('kwh');
+ const annualExtras=mode==='tco'?get('ups')+get('cooling')+get('maint')+get('repair'):0;
+ const backup=mode==='tco'?get('backup'):0;
+ const ownMonthly=electricity+annualExtras/12+backup,monthlySave=cloud-ownMonthly,payback=monthlySave>0?hw/monthlySave:Infinity;
+ const horizon=get('life'),net=cloud*12*horizon-(hw+ownMonthly*12*horizon);
+ if(![electricity,ownMonthly,monthlySave,net].every(Number.isFinite)){clearResults('Получились слишком большие числа. Уменьши значения и повтори расчёт.');return;}
+ lastResult={hw,watts,hours,cloud,electricity,annualExtras,backup,ownMonthly,monthlySave,payback,horizon,net,mode,preset:currentPreset};
+ $('electricity').textContent=money(electricity);$('monthlySave').textContent=(monthlySave>=0?'+':'−')+money(Math.abs(monthlySave));$('monthlySave').className=monthlySave>=0?'good':'bad';
+ $('monthlyOwn').textContent=money(ownMonthly);$('netGain').textContent=(net>=0?'+':'−')+money(Math.abs(net));$('netGain').className=net>=0?'good':'bad';
+ $('payback').textContent=Number.isFinite(payback)?(payback<120?number(payback)+' мес.':number(payback/12)+' лет'):'Не окупится';
+ $('paybackCaption').textContent=Number.isFinite(payback)?`Ориентировочно ${number(payback/12)} года при неизменных тарифах и нагрузке.`:'При текущих расходах собственный сервер не дешевле облака.';
+ const status=$('status'),verdict=$('verdict');status.classList.toggle('bad',monthlySave<=0);status.textContent=monthlySave>0?'ЕСТЬ ЭКОНОМИЯ':'ОБЛАКО ДЕШЕВЛЕ';verdict.classList.toggle('warn',monthlySave<=0);
+ if(monthlySave<=0)verdict.textContent='☁️ При этих вводных облако дешевле. Пересмотри стоимость оборудования, энергопотребление или цену сопоставимого облачного ресурса.';
+ else if(payback<=24)verdict.textContent='✓ По этой модели сервер окупается не более чем за два года. Проверь сопоставимость производительности и заложи резерв на простои.';
+ else verdict.textContent='◈ Экономия возможна, но срок возврата вложений длинный. Учитывай независимость, контроль данных и готовность самостоятельно обслуживать оборудование.';
+ const tbody=$('comparison').querySelector('tbody');tbody.replaceChildren();
+ [1,2,3,5].forEach(y=>{const own=hw+ownMonthly*12*y,cl=cloud*12*y,diff=cl-own;const tr=document.createElement('tr');
+  [`${y} лет`,money(own),money(cl),(diff>=0?'+':'−')+money(Math.abs(diff))].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===3)td.className=diff>=0?'positive':'negative';tr.appendChild(td);});tbody.appendChild(tr);});
+ drawChart(ownMonthly,cloud,hw);$('share').disabled=false;$('copy').disabled=false;
+}
+$('simpleMode').addEventListener('click',()=>setMode('simple'));$('tcoMode').addEventListener('click',()=>setMode('tco'));$('calculate').addEventListener('click',calculate);
+ document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>setPreset(b.dataset.preset)));
+ ['hw','watts','hours','kwh','cloud','life','diskCount','diskSize','raid','ups','cooling','maint','repair','backup'].forEach(id=>$(id).addEventListener('change',calculate));
+function shareUrl(){
+ const u=new URL(location.href);u.search='';
+ const ids=['hw','watts','hours','kwh','cloud','life','diskCount','diskSize','raid','ups','cooling','maint','repair','backup'];
+ u.searchParams.set('preset',currentPreset);u.searchParams.set('mode',mode);ids.forEach(id=>u.searchParams.set(id,$(id).value));return u.toString();
+}
+function summary(){if(!lastResult)return 'Сначала исправь поля и выполни расчёт в ServerPayback Lab.';const r=lastResult;return `ServerPayback Lab 2.0\nСценарий: ${r.preset.toUpperCase()}\nОборудование: ${money(r.hw)}\nОблако: ${money(r.cloud)}/мес.\nЭлектричество: ${money(r.electricity)}/мес.\nСобственные расходы: ${money(r.ownMonthly)}/мес.\nЭкономия: ${money(r.monthlySave)}/мес.\nОкупаемость: ${Number.isFinite(r.payback)?number(r.payback)+' мес.':'не достигается'}\nРезультат за ${r.horizon} лет: ${(r.net>=0?'+':'−')+money(Math.abs(r.net))}\nОткрыть этот расчёт: ${shareUrl()}`;}
+$('copy').addEventListener('click',async()=>{if(!lastResult)return;try{await navigator.clipboard.writeText(summary());showToast('Расчёт скопирован');}catch{showToast('Не удалось скопировать — проверь разрешение браузера');}});
+$('share').addEventListener('click',async()=>{if(!lastResult)return;const text=summary();try{if(navigator.share)await navigator.share({title:'ServerPayback Lab 2.0',text});else{await navigator.clipboard.writeText(text);showToast('Текст расчёта скопирован');}}catch(e){if(e.name!=='AbortError')showToast('Не удалось открыть меню отправки');}});
+// Campaign attribution is attached only to outbound CTA links; no analytics script or pixel is loaded.
+const incoming=new URLSearchParams(location.search);
+const campaign={utm_source:incoming.get('utm_source')||'serverpayback_lab',utm_medium:incoming.get('utm_medium')||'referral',utm_campaign:incoming.get('utm_campaign')||'lab_cta'};
+document.querySelectorAll('.boosty,.consult,.telegram').forEach(a=>{const u=new URL(a.href);Object.entries(campaign).forEach(([k,v])=>u.searchParams.set(k,v));a.href=u.toString();});
+// 3D controls: pause/resume and switch camera angle without fighting the CSS animation.
+const server=$('server3d');$('rotateBtn').addEventListener('click',()=>{server.classList.toggle('paused');$('rotateBtn').textContent=server.classList.contains('paused')?'▶ Вращать':'Ⅱ Пауза';});
+let sideView=false;$('viewBtn').addEventListener('click',()=>{sideView=!sideView;server.classList.toggle('side-view',sideView);});
+const current=12500,goal=150000;$('currentAmount').textContent=money(current)+' собрано';$('goalProgress').style.width=Math.min(100,current/goal*100)+'%';
+// Restore preset, shared parameters and mode. The selected preset card is highlighted by setPreset().
+const params=new URLSearchParams(location.search),initial=params.get('preset');
+if(presets[initial])setPreset(initial);
+const shareFields=['hw','watts','hours','kwh','cloud','life','diskCount','diskSize','raid','ups','cooling','maint','repair','backup'];
+shareFields.forEach(id=>{if(params.has(id))$(id).value=params.get(id);});
+if(params.get('mode')==='tco')setMode('tco');else calculate();
+})();
 </script>
 </body>
 </html>

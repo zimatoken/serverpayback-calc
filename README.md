@@ -1,31 +1,40 @@
-# ⚡ ServerPayback Calc
+# ⚡ ServerPayback Lab
 
-**Бесплатный инженерный калькулятор: за сколько месяцев окупится собственный сервер?**
+**Бесплатный инженерный калькулятор: окупаемость собственного сервера vs облако, реалистичный TCO.**
 
-Введите стоимость железа, потребление в ваттах и тариф за кВт·ч —
-получите срок окупаемости и сравнение с облаком за 5 секунд.
+🔗 [Открыть калькулятор](https://zimatoken.github.io/serverpayback-calc/)
 
-🚀 [Открыть калькулятор](https://ВАШ_ЛОГИН.github.io/serverpayback-calc/)
-💻 Zero-dependency: один HTML-файл, ноль зависимостей, ноль трекеров.
+## Что умеет
 
-## Пресеты
+- Простая окупаемость: железо + электричество vs аренда облака.
+- **Реалистичный TCO**: UPS, охлаждение, обслуживание, замена дисков.
+- Сравнение накопленных затрат на **1 / 2 / 3 / 5 лет**.
+- Пресеты: `?preset=vps`, `?preset=gpu` (загрузка + часы), `?preset=nas` (RAID).
+- Виральный шеринг результата, UTM-аналитика источников.
 
-- `?preset=vps` — замена VPS
-- `?preset=gpu` — GPU-ферма
-- `?preset=nas` — NAS-хранилище
+## Почему бесплатно
 
-## Почему бесплатно?
+Я — инженер-изобретатель. Строю лабораторию новых источников электричества
+и собственный суперкомпьютер. Нужны память и накопители.
 
-Я — инженер-изобретатель, строю лабораторию новых источников электричества
-и собственный суперкомпьютер. Этот инструмент — мой вклад в сообщество.
-Если он сэкономил вам деньги — [поддержите лабораторию](https://boosty.to/ВАШ_ЛОГИН).
-Имя каждого донатера — в [SPONSORS.md](./SPONSORS.md).
+Если инструмент сэкономил вам деньги — [поддержите лабораторию](https://boosty.to/golden.investor).
+Даже 100 ₽ — это гигабайт оперативной памяти ближе к цели.
+Имя каждого донатера — в [SPONSORS.md](SPONSORS.md).
 
-*Перечисления — добровольная оплата создания и поддержки открытого ПО
-(ст. 781 ГК РФ). Не публичная оферта, не инвестиционный договор.*
+*Все пожертвования добровольные, на развитие лаборатории и IT-инфраструктуры.
+Инструмент остаётся бесплатным навсегда.*
 
 ---
 
-**Free TCO calculator: when does your own server pay off vs the cloud?**
-Pure HTML/JS, hosted on GitHub Pages. Donationware — support the lab via
-[GitHub Sponsors](https://github.com/sponsors/ВАШ_ЛОГИН).
+## English
+
+**Free engineering calculator: home server payback vs cloud, realistic TCO.**
+
+- Simple payback + full TCO (UPS, cooling, maintenance, disk replacement).
+- 1/2/3/5-year cumulative cost comparison.
+- Presets: VPS, GPU farm (load + hours), NAS (RAID capacity).
+
+I'm an engineer building a new-energy research lab and a personal supercomputer.
+If this tool saved you money — [support the lab](https://boosty.to/golden.investor)
+or [GitHub Sponsors](https://github.com/sponsors/zimatoken).
+Donations are voluntary and non-binding. The tool stays free forever.
